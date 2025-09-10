@@ -1,0 +1,159 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-700: #374151;
+    --gray-900: #111827;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background-color: #f9fafb;
+    color: var(--gray-900);
+    line-height: 1.6;
+}
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+.tab-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+.tabs {
+    display: flex;
+    background-color: var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
+}
+.tab {
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+    user-select: none;
+}
+.tab.active {
+    background-color: white;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+}
+.tab-content {
+    padding: 25px;
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+input,
+select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    font-size: 16px;
+}
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+.saldo-display {
+    text-align: center;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    background-color: var(--gray-100);
+}
+.saldo-valor {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 10px 0;
+}
+.positivo {
+    color: var(--success);
+}
+.negativo {
+    color: var(--danger);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-200);
+}
+th {
+    background-color: var(--gray-100);
+    font-weight: 600;
+}
+tr:hover {
+    background-color: var(--gray-100);
+}
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray-700);
+}
+@media (max-width: 768px) {
+    .tabs {
+        flex-direction: column;
+    }
+    .container {
+        padding: 10px;
+    }
+    .saldo-valor {
+        font-size: 1.5rem;
+    }
+}

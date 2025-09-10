@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planilha Financeira Pessoal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Planilha Financeira Pessoal</h1>
+            <p>Controle suas finanças de forma simples e eficiente</p>
+        </header>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <div class="tab active" data-tab="resumo">Resumo</div>
+                <div class="tab" data-tab="salario">Salário</div>
+                <div class="tab" data-tab="despesas">Despesas</div>
+            </div>
+
+            <div class="tab-content active" id="resumo">
+                <h2>Resumo Financeiro</h2>
+                <div class="saldo-display">
+                    <p>Saldo previsto para o final do mês:</p>
+                    <div class="saldo-valor positivo" id="saldo-total">R$ 0,00</div>
+                    <p id="saldo-mensagem">Adicione seu salário e despesas para calcular seu saldo</p>
+                </div>
+
+                <h3>Despesas por Categoria</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Valor Gasto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-categorias">
+                        <tr>
+                            <td colspan="2">
+                                <div class="empty-state">
+                                    Nenhuma despesa cadastrada ainda
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="salario">
+                <h2>Configurar Salário</h2>
+                <div class="form-group">
+                    <label for="salario-input">Valor do Salário Mensal (R$)</label>
+                    <input type="number" id="salario-input" min="0" step="0.01" placeholder="Ex: 3500.00" />
+                </div>
+                <button class="btn-primary" id="salvar-salario">Salvar Salário</button>
+
+                <div id="salario-atual" style="margin-top: 30px;">
+                    <h3>Salário Atual</h3>
+                    <p>Seu salário atual é: <strong id="valor-salario-atual">R$ 0,00</strong></p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="despesas">
+                <h2>Gerenciar Despesas</h2>
+                <div class="form-group">
+                    <label for="despesa-descricao">Descrição da Despesa</label>
+                    <input type="text" id="despesa-descricao" placeholder="Ex: Aluguel, Supermercado..." />
+                </div>
+
+                <div class="form-group">
+                    <label for="despesa-valor">Valor (R$)</label>
+                    <input type="number" id="despesa-valor" min="0" step="0.01" placeholder="Ex: 250.50" />
+                </div>
+
+                <div class="form-group">
+                    <label for="despesa-categoria">Categoria</label>
+                    <select id="despesa-categoria">
+                        <option value="Moradia">Moradia</option>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" id="adicionar-despesa">Adicionar Despesa</button>
+
+                <h3 style="margin-top: 30px;">Despesas Cadastradas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-despesas">
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">Nenhuma despesa cadastrada ainda</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
